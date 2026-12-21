@@ -15,7 +15,7 @@ export function SiteFooter() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Especialistas en la venta de viviendas de lujo en el Eixample de Barcelona.
+              Asesoramiento para vender tu vivienda en el Eixample de Barcelona.
             </p>
           </div>
 
@@ -30,8 +30,11 @@ export function SiteFooter() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
-                <a href="mailto:ruul077@gmail.com" className="transition-colors hover:text-foreground">
-                  ruul077@gmail.com
+                <span>Correo de contacto: [COMPLETAR]</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <a href="https://wa.me/34627699054" target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground" aria-label="Escribir por WhatsApp (se abre en una pestaña nueva)">
+                  Contactar por WhatsApp
                 </a>
               </li>
             </ul>
@@ -59,9 +62,15 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} EixamplePrime. Todos los derechos reservados.</p>
-          <p>Aviso legal · Política de privacidad</p>
+          <nav aria-label="Información legal">
+            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+              <li><a href="/aviso-legal" className="underline-offset-4 hover:text-foreground hover:underline">Aviso legal</a></li>
+              <li><a href="/politica-privacidad" className="underline-offset-4 hover:text-foreground hover:underline">Privacidad</a></li>
+              <li><a href="/politica-cookies" className="underline-offset-4 hover:text-foreground hover:underline">Cookies</a></li>
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

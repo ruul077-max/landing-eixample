@@ -3,25 +3,25 @@ const steps = [
     number: "01",
     title: "Valoración gratuita",
     description:
-      "Analizamos tu vivienda y el mercado del Eixample para entregarte un informe de valoración detallado y sin compromiso.",
+      "Revisamos la información que compartas para conversar contigo sobre el piso y sus características. La solicitud inicial es gratuita y no te obliga a vender.",
   },
   {
     number: "02",
     title: "Estrategia y preparación",
     description:
-      "Definimos el plan de venta, preparamos el material profesional y realzamos tu piso para atraer al comprador ideal.",
+      "Si decides avanzar, podrás valorar con el equipo una estrategia de comercialización adaptada a tu vivienda y a tus preferencias.",
   },
   {
     number: "03",
     title: "Promoción y visitas",
     description:
-      "Presentamos tu propiedad a compradores cualificados y coordinamos visitas selectas con total discreción.",
+      "Las acciones de promoción y las visitas se acuerdan contigo antes de iniciar la comercialización.",
   },
   {
     number: "04",
     title: "Cierre y firma",
     description:
-      "Negociamos la mejor oferta y te acompañamos en toda la gestión legal y notarial hasta la firma final.",
+      "Si encargas la venta, el equipo podrá acompañarte en la gestión de las ofertas y en los pasos acordados hasta la firma.",
   },
 ]
 

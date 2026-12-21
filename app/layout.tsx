@@ -10,10 +10,11 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Pisos de Lujo en el Eixample | Valoración Gratuita para Vender',
+  title: 'Vender piso en el Eixample | Valoración gratuita en Barcelona',
   description:
-    'Vende tu piso de lujo en el Eixample de Barcelona con un especialista. Solicita una valoración gratuita y confidencial de tu propiedad.',
+    '¿Quieres vender un piso en el Eixample de Barcelona? Solicita una valoración gratuita y recibe asesoramiento personalizado, sin compromiso.',
   generator: 'v0.app',
+  manifest: '/manifest.json',
   icons: {
     icon: [
       {
@@ -34,6 +35,9 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
   colorScheme: 'dark',
   themeColor: '#0f172a',
 }

@@ -10,7 +10,7 @@ export default function AvisoLegalPage() {
   return (
     <LegalPage
       title="Aviso legal"
-      updatedAt="[COMPLETAR: fecha]"
+      updatedAt="[COMPLETAR: fecha de revisión y publicación]"
       sections={[
         {
           title: "1. Datos identificativos del titular",
@@ -18,8 +18,8 @@ export default function AvisoLegalPage() {
             "En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los siguientes datos del titular de este sitio web:",
             "Titular / Razón social: [COMPLETAR: nombre o razón social].",
             "NIF / CIF: [COMPLETAR: NIF o CIF].",
-            "Domicilio: [COMPLETAR: dirección fiscal completa].",
-            "Correo electrónico de contacto: ruul077@gmail.com.",
+            "Domicilio: [COMPLETAR: dirección postal completa].",
+            "Correo electrónico de contacto: [COMPLETAR: correo de contacto del responsable].",
             "Teléfono: 627 699 054.",
             "Datos registrales (si procede): [COMPLETAR: registro mercantil, tomo, folio, hoja].",
           ],
@@ -51,7 +51,7 @@ export default function AvisoLegalPage() {
         {
           title: "6. Legislación aplicable",
           body: [
-            "Este aviso legal se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales de [COMPLETAR: localidad].",
+            "Este aviso legal se rige por la normativa española y de la Unión Europea aplicable. La jurisdicción será la que corresponda conforme a la normativa vigente, sin perjuicio de los derechos que asistan a las personas consumidoras.",
           ],
         },
       ]}

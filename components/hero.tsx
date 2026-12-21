@@ -1,4 +1,4 @@
-import { MapPin, ShieldCheck, Star } from "lucide-react"
+import { MapPin, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function Hero() {
@@ -13,16 +13,17 @@ export function Hero() {
           </span>
 
           <h1 className="text-balance font-serif text-4xl font-semibold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-            Vende tu piso de lujo al mejor precio del mercado
+            Vender tu piso en el Eixample, con una estrategia a tu medida
           </h1>
 
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            Acompañamos a propietarios del Eixample en la venta de viviendas exclusivas con una estrategia
-            personalizada, discreción absoluta y compradores cualificados.
+            Te acompañamos para vender tu piso en el Eixample de Barcelona con una valoración gratuita,
+            una estrategia personalizada y discreción en cada etapa.
           </p>
 
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button
+              nativeButton={false}
               render={<a href="#valoracion" />}
               size="lg"
               className="bg-primary text-primary-foreground hover:bg-primary/90"
@@ -30,6 +31,7 @@ export function Hero() {
               Solicitar valoración gratuita
             </Button>
             <Button
+              nativeButton={false}
               render={<a href="#proceso" />}
               size="lg"
               variant="outline"
@@ -39,14 +41,19 @@ export function Hero() {
             </Button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-sm text-muted-foreground">
+          <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+            <Button nativeButton={false} render={<a href="https://wa.me/34627699054" target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp (se abre en una pestaña nueva)" />} size="lg" variant="outline" className="min-h-11 border-border bg-transparent text-foreground hover:bg-secondary">
+              WhatsApp
+            </Button>
+            <Button nativeButton={false} render={<a href="tel:+34627699054" />} size="lg" variant="outline" className="min-h-11 border-border bg-transparent text-foreground hover:bg-secondary">
+              Llamar: 627 699 054
+            </Button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />
-              Valoración sin compromiso
-            </span>
-            <span className="flex items-center gap-2">
-              <Star className="h-4 w-4 text-primary" aria-hidden="true" />
-              Más de 320 propietarios asesorados
+              Valoración gratuita y sin compromiso
             </span>
           </div>
         </div>
@@ -60,12 +67,7 @@ export function Hero() {
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="absolute -bottom-5 -left-5 hidden rounded-xl border border-border bg-card p-5 shadow-xl md:block">
-            <p className="font-serif text-3xl font-semibold text-primary">+18%</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              sobre el precio de salida medio
-            </p>
-          </div>
+
         </div>
       </div>
     </section>

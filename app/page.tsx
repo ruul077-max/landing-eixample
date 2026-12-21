@@ -5,6 +5,7 @@ import { Advantages } from "@/components/advantages"
 import { ProcessSteps } from "@/components/process-steps"
 import { ValuationForm } from "@/components/valuation-form"
 import { SiteFooter } from "@/components/site-footer"
+import { FAQ } from "@/components/faq"
 
 export default function Page() {
   return (
@@ -15,6 +16,7 @@ export default function Page() {
         <Metrics />
         <Advantages />
         <ProcessSteps />
+        <FAQ />
         <ValuationForm />
       </main>
       <SiteFooter />

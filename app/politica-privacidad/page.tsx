@@ -10,52 +10,51 @@ export default function PoliticaPrivacidadPage() {
   return (
     <LegalPage
       title="Política de privacidad"
-      updatedAt="[COMPLETAR: fecha]"
+      updatedAt="[COMPLETAR: fecha de revisión y publicación]"
       sections={[
         {
           title: "1. Responsable del tratamiento",
           body: [
-            "Conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018 (LOPDGDD), el responsable del tratamiento de tus datos es:",
-            "Titular / Razón social: [COMPLETAR: nombre o razón social].",
-            "NIF / CIF: [COMPLETAR: NIF o CIF].",
-            "Domicilio: [COMPLETAR: dirección fiscal completa].",
-            "Correo electrónico: ruul077@gmail.com.",
+            "Responsable del tratamiento: [COMPLETAR: nombre y apellidos o razón social]. NIF/NIE/CIF: [COMPLETAR]. Domicilio: [COMPLETAR: dirección postal completa]. Correo de privacidad: [COMPLETAR: correo de contacto del responsable].",
+            "Este sitio web se dirige a personas interesadas en solicitar información y una valoración inicial de una vivienda en el Eixample de Barcelona.",
           ],
         },
         {
           title: "2. Datos que recogemos",
           body: [
-            "A través del formulario de valoración recogemos los siguientes datos: nombre completo, teléfono, correo electrónico, dirección de la propiedad, tipo de vivienda y superficie.",
+            "El formulario solicita nombre, teléfono y zona o calle de la vivienda. Puedes añadir, de forma opcional, un mensaje libre. No pedimos correo electrónico, documentación ni datos económicos. Para medir el uso del sitio, Vercel Web Analytics puede tratar datos técnicos como páginas visitadas, fecha y hora, referente, tipo de dispositivo, navegador, geolocalización aproximada y un identificador hash de corta duración. Consulta la Política de cookies para más información.",
           ],
         },
         {
           title: "3. Finalidad del tratamiento",
           body: [
-            "Los datos se utilizan para ponernos en contacto contigo, elaborar una valoración de tu propiedad y ofrecerte nuestros servicios de intermediación inmobiliaria. No se utilizarán para finalidades distintas sin tu consentimiento.",
+            "Utilizamos la información para atender tu petición y, si procede, coordinar los siguientes pasos para una valoración inicial y la gestión de venta que solicites. No utilizaremos los datos de este formulario para enviarte publicidad.",
           ],
         },
         {
           title: "4. Legitimación",
           body: [
-            "La base legal para el tratamiento es el consentimiento del interesado, que otorga al marcar la casilla de aceptación del formulario, así como la aplicación de medidas precontractuales a petición del usuario.",
+            "La base para utilizar los datos del formulario y responder a tu solicitud es el consentimiento que otorgas al marcar la casilla obligatoria. La comunicación a una inmobiliaria colaboradora se basa en el consentimiento opcional, que se solicita por separado y no condiciona el envío de la solicitud. Base jurídica de Vercel Web Analytics: [COMPLETAR: confirmar y documentar la base aplicable antes de publicar].",
+            "Puedes retirar los consentimientos en cualquier momento. La retirada no afecta a la licitud del tratamiento previo.",
           ],
         },
         {
           title: "5. Conservación de los datos",
           body: [
-            "Los datos se conservarán mientras exista interés mutuo o durante el tiempo necesario para cumplir con las obligaciones legales. Podrás solicitar su supresión en cualquier momento.",
+            "Plazo de conservación: [COMPLETAR: periodo concreto durante el que se guardarán los datos para responder y dar seguimiento]. Después, se suprimirán o bloquearán durante los plazos legales aplicables. Define y aplica este periodo antes de publicar la política.",
           ],
         },
         {
           title: "6. Destinatarios",
           body: [
-            "Tus datos no se cederán a terceros salvo obligación legal. Podrán ser tratados por proveedores de servicios (por ejemplo, el servicio de envío de correo) que actúan como encargados del tratamiento.",
+            "La solicitud se remite por correo electrónico al buzón operativo configurado por el responsable mediante Resend, proveedor de envío de correo. El sitio y la medición de visitas utilizan servicios de Vercel. Si marcas la casilla opcional, tus datos podrán comunicarse a [COMPLETAR: nombre legal, NIF y datos de contacto de la inmobiliaria colaboradora] para que te contacte y gestione la valoración y venta. Antes de publicar, verifica la lista de proveedores, los acuerdos de tratamiento, los países de tratamiento y las garantías aplicables a posibles transferencias internacionales.",
           ],
         },
         {
           title: "7. Tus derechos",
           body: [
-            "Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad enviando un correo a ruul077@gmail.com. También tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).",
+            "Puedes solicitar el acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, así como retirar tu consentimiento, escribiendo a [COMPLETAR: correo de privacidad]. También puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).",
+            "El responsable debe confirmar si se realizan transferencias internacionales a través de los proveedores utilizados y añadir la información aplicable antes de publicar esta política.",
           ],
         },
       ]}

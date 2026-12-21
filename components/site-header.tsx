@@ -21,12 +21,13 @@ export function SiteHeader() {
           <a href="#proceso" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
             Proceso
           </a>
-          <a href="#metricas" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-            Resultados
+          <a href="#preguntas-frecuentes" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            Preguntas frecuentes
           </a>
         </nav>
 
         <Button
+          nativeButton={false}
           render={<a href="#valoracion" />}
           className="bg-primary text-primary-foreground hover:bg-primary/90"
         >

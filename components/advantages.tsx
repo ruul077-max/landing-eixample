@@ -1,41 +1,29 @@
-import { Award, Camera, Handshake, LineChart, Lock, Users } from "lucide-react"
+import { ClipboardCheck, Compass, Handshake, ShieldCheck } from "lucide-react"
 
 const advantages = [
   {
-    icon: LineChart,
-    title: "Precio óptimo de mercado",
+    icon: ClipboardCheck,
+    title: "Valoración gratuita",
     description:
-      "Análisis comparativo del Eixample para fijar el precio que maximiza tu beneficio sin frenar la venta.",
+      "Solicita una primera valoración de tu piso en el Eixample, sin coste ni compromiso de venta.",
   },
   {
-    icon: Users,
-    title: "Compradores cualificados",
+    icon: Compass,
+    title: "Estrategia personalizada",
     description:
-      "Cartera privada de compradores nacionales e internacionales con capacidad real de compra.",
+      "Explora un plan de venta que tenga en cuenta las características de tu vivienda y tus preferencias.",
   },
   {
-    icon: Camera,
-    title: "Marketing de lujo",
+    icon: ShieldCheck,
+    title: "Trato discreto",
     description:
-      "Reportaje fotográfico profesional, home staging y tour virtual que realzan cada detalle de tu vivienda.",
-  },
-  {
-    icon: Lock,
-    title: "Discreción total",
-    description:
-      "Gestionamos la venta con la máxima confidencialidad, incluso en operaciones off-market.",
+      "Comparte solo la información necesaria para recibir respuesta y acuerda cómo quieres gestionar la venta.",
   },
   {
     icon: Handshake,
-    title: "Negociación experta",
+    title: "Acompañamiento hasta la firma",
     description:
-      "Defendemos tus intereses en cada oferta para cerrar en las mejores condiciones posibles.",
-  },
-  {
-    icon: Award,
-    title: "Acompañamiento integral",
-    description:
-      "Asesoría legal, fiscal y notarial coordinada hasta la firma. Tú solo te ocupas de firmar.",
+      "Si decides vender, podrás contar con acompañamiento en las distintas etapas hasta la firma.",
   },
 ]
 
