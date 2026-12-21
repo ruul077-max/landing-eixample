@@ -10,51 +10,50 @@ export default function PoliticaPrivacidadPage() {
   return (
     <LegalPage
       title="Política de privacidad"
-      updatedAt="[COMPLETAR: fecha de revisión y publicación]"
+      updatedAt="21 de diciembre de 2026"
       sections={[
         {
           title: "1. Responsable del tratamiento",
           body: [
-            "Responsable del tratamiento: [COMPLETAR: nombre y apellidos o razón social]. NIF/NIE/CIF: [COMPLETAR]. Domicilio: [COMPLETAR: dirección postal completa]. Correo de privacidad: [COMPLETAR: correo de contacto del responsable].",
+            "Responsable del tratamiento: Horizon Inmobiliaria Barcelona, S.L. CIF: B72563729. Domicilio: Diputación 188, puerta 15, 08011 Barcelona. Correo de contacto y privacidad: ruul077@gmail.com.",
             "Este sitio web se dirige a personas interesadas en solicitar información y una valoración inicial de una vivienda en el Eixample de Barcelona.",
           ],
         },
         {
           title: "2. Datos que recogemos",
           body: [
-            "El formulario solicita nombre, teléfono y zona o calle de la vivienda. Puedes añadir, de forma opcional, un mensaje libre. No pedimos correo electrónico, documentación ni datos económicos. Para medir el uso del sitio, Vercel Web Analytics puede tratar datos técnicos como páginas visitadas, fecha y hora, referente, tipo de dispositivo, navegador, geolocalización aproximada y un identificador hash de corta duración. Consulta la Política de cookies para más información.",
+            "El formulario solicita nombre, teléfono, zona aproximada de la vivienda y, opcionalmente, un mensaje. También se registran los consentimientos que marcas. No solicitamos datos especialmente protegidos.",
           ],
         },
         {
           title: "3. Finalidad del tratamiento",
           body: [
-            "Utilizamos la información para atender tu petición y, si procede, coordinar los siguientes pasos para una valoración inicial y la gestión de venta que solicites. No utilizaremos los datos de este formulario para enviarte publicidad.",
+            "Utilizamos la información para responder a tu solicitud de valoración y, si procede, coordinar los siguientes pasos para una valoración inicial y la gestión de venta que solicites. No utilizaremos los datos de este formulario para enviarte publicidad.",
           ],
         },
         {
           title: "4. Legitimación",
           body: [
-            "La base para utilizar los datos del formulario y responder a tu solicitud es el consentimiento que otorgas al marcar la casilla obligatoria. La comunicación a una inmobiliaria colaboradora se basa en el consentimiento opcional, que se solicita por separado y no condiciona el envío de la solicitud. Base jurídica de Vercel Web Analytics: [COMPLETAR: confirmar y documentar la base aplicable antes de publicar].",
+            "La base para utilizar los datos del formulario y responder a tu solicitud es el consentimiento que otorgas al marcar la casilla obligatoria de privacidad. La comunicación de tus datos a Horizon Inmobiliaria Barcelona, S.L. se basa en el consentimiento opcional y separado que solo se aplica si marcas expresamente esa casilla; no marcarla no impide enviar la solicitud. Vercel Web Analytics se utiliza para obtener estadísticas agregadas de visitas sin cookies publicitarias.",
             "Puedes retirar los consentimientos en cualquier momento. La retirada no afecta a la licitud del tratamiento previo.",
           ],
         },
         {
           title: "5. Conservación de los datos",
           body: [
-            "Plazo de conservación: [COMPLETAR: periodo concreto durante el que se guardarán los datos para responder y dar seguimiento]. Después, se suprimirán o bloquearán durante los plazos legales aplicables. Define y aplica este periodo antes de publicar la política.",
+            "Conservaremos los datos durante 12 meses desde el último contacto relacionado con tu solicitud. Transcurrido ese plazo, se suprimirán o bloquearán, salvo que una obligación legal exija conservarlos durante más tiempo.",
           ],
         },
         {
           title: "6. Destinatarios",
           body: [
-            "La solicitud se remite por correo electrónico al buzón operativo configurado por el responsable mediante Resend, proveedor de envío de correo. El sitio y la medición de visitas utilizan servicios de Vercel. Si marcas la casilla opcional, tus datos podrán comunicarse a [COMPLETAR: nombre legal, NIF y datos de contacto de la inmobiliaria colaboradora] para que te contacte y gestione la valoración y venta. Antes de publicar, verifica la lista de proveedores, los acuerdos de tratamiento, los países de tratamiento y las garantías aplicables a posibles transferencias internacionales.",
+            "La solicitud se remite por correo electrónico a ruul077@gmail.com mediante Resend, que actúa como encargado del tratamiento para el envío. Vercel actúa como encargado del tratamiento para el alojamiento del sitio y la medición agregada de visitas con Vercel Web Analytics. Si marcas la casilla opcional, tus datos podrán comunicarse a Horizon Inmobiliaria Barcelona, S.L. (CIF B72563729, Diputación 188, puerta 15, 08011 Barcelona) para que te contacte y gestione la valoración y la posible venta. Si no marcas esa casilla, no se realizará esa comunicación.",
           ],
         },
         {
           title: "7. Tus derechos",
           body: [
-            "Puedes solicitar el acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, así como retirar tu consentimiento, escribiendo a [COMPLETAR: correo de privacidad]. También puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).",
-            "El responsable debe confirmar si se realizan transferencias internacionales a través de los proveedores utilizados y añadir la información aplicable antes de publicar esta política.",
+            "Puedes solicitar el acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, así como retirar tu consentimiento, escribiendo a ruul077@gmail.com. También puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).",
           ],
         },
       ]}
