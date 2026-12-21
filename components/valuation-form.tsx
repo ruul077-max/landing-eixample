@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { sendValuation, type ValuationState } from "@/app/actions/send-valuation"
 
 const inputClass =
-  "w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40"
+  "w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40"
 
 const initialState: ValuationState = { status: "idle" }
 
@@ -40,22 +40,22 @@ export function ValuationForm() {
       <div className="grid items-start gap-12 lg:grid-cols-2">
         {/* Copy */}
         <div className="flex flex-col gap-6">
-          <span className="text-sm font-medium uppercase tracking-widest text-primary">
-            Valoración gratuita
+            <span className="text-sm font-medium uppercase tracking-widest text-primary">
+            Valoración gratuita en Barcelona
           </span>
           <h2 className="text-balance font-serif text-3xl font-semibold tracking-tight md:text-4xl">
             Descubre cuánto vale tu piso en el Eixample
           </h2>
           <p className="text-pretty leading-relaxed text-muted-foreground">
-            Completa el formulario y un especialista se pondrá en contacto contigo para ofrecerte una valoración
-            profesional, gratuita y sin compromiso de tu propiedad.
+            Déjanos tu nombre, teléfono y zona aproximada. Usaremos estos datos únicamente para responder a tu
+            solicitud y explicarte los siguientes pasos, sin compromiso.
           </p>
 
           <ul className="flex flex-col gap-3 text-sm">
             {[
-              "Informe de valoración personalizado",
-              "Análisis del mercado de tu zona",
-              "Respuesta en menos de 24 horas",
+              "Valoración inicial gratuita",
+              "Estrategia adaptada a tu vivienda",
+              "Acompañamiento hasta la firma",
             ].map((item) => (
               <li key={item} className="flex items-center gap-3 text-muted-foreground">
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
@@ -64,9 +64,9 @@ export function ValuationForm() {
             ))}
           </ul>
 
-          <p className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Lock className="h-4 w-4 text-primary" aria-hidden="true" />
-            Tus datos son confidenciales y no se comparten con terceros.
+          <p className="flex items-center gap-2 text-sm leading-relaxed text-muted-foreground">
+            <Lock className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            Usaremos tus datos para responderte. Solo se comunicarán a la inmobiliaria colaboradora si marcas tu consentimiento opcional.
           </p>
         </div>
 
@@ -79,8 +79,7 @@ export function ValuationForm() {
               </span>
               <h3 className="mt-5 font-serif text-2xl font-semibold">¡Solicitud recibida!</h3>
               <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                Gracias por tu confianza. Un especialista del Eixample te contactará en menos de 24 horas con tu
-                valoración.
+                Gracias por tu interés. Revisaremos tu solicitud y nos pondremos en contacto contigo para explicarte los siguientes pasos.
               </p>
             </div>
           ) : (
@@ -108,61 +107,49 @@ export function ValuationForm() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="text-sm font-medium">
-                  Correo electrónico
+                  <label htmlFor="zona" className="text-sm font-medium">
+                  Zona o calle del piso
                 </label>
                 <input
-                  id="email"
-                  name="email"
-                  type="email"
+                  id="zona"
+                  name="zona"
                   required
-                  placeholder="tucorreo@email.com"
+                  maxLength={120}
+                  autoComplete="address-level3"
+                  placeholder="Por ejemplo, calle Aragó o Sant Antoni"
                   className={inputClass}
                 />
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="direccion" className="text-sm font-medium">
-                  Dirección de la propiedad
+                <label htmlFor="mensaje" className="text-sm font-medium">
+                  ¿Quieres contarnos algo más? <span className="text-muted-foreground">(opcional)</span>
                 </label>
-                <input
-                  id="direccion"
-                  name="direccion"
-                  required
-                  placeholder="Calle y número, Eixample"
-                  className={inputClass}
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  maxLength={1000}
+                  rows={3}
+                  placeholder="Detalles útiles para responderte. No incluyas documentos ni datos bancarios."
+                  className={`${inputClass} min-h-24 resize-y`}
                 />
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="tipo" className="text-sm font-medium">
-                    Tipo de vivienda
-                  </label>
-                  <select id="tipo" name="tipo" required defaultValue="" className={inputClass}>
-                    <option value="" disabled>
-                      Selecciona
-                    </option>
-                    <option value="piso">Piso</option>
-                    <option value="atico">Ático</option>
-                    <option value="duplex">Dúplex</option>
-                    <option value="planta-noble">Planta noble</option>
-                  </select>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="metros" className="text-sm font-medium">
-                    Superficie (m²)
-                  </label>
-                  <input
-                    id="metros"
-                    name="metros"
-                    type="number"
-                    min={0}
-                    placeholder="Ej. 140"
-                    className={inputClass}
-                  />
-                </div>
-              </div>
+              <fieldset className="flex flex-col gap-4 text-sm leading-relaxed">
+                <legend className="sr-only">Consentimiento para el tratamiento de datos</legend>
+                <label htmlFor="consentimiento" className="flex min-h-11 cursor-pointer items-start gap-3">
+                  <input id="consentimiento" name="consentimiento" type="checkbox" required value="si" className="mt-1 size-4 shrink-0 accent-primary" />
+                  <span>
+                    He leído la <a href="/politica-privacidad" className="text-primary underline underline-offset-4">política de privacidad</a> y consiento el tratamiento de mis datos para responder a esta solicitud. <span aria-hidden="true">*</span>
+                  </span>
+                </label>
+                <label htmlFor="cesion" className="flex min-h-11 cursor-pointer items-start gap-3 text-muted-foreground">
+                  <input id="cesion" name="cesion" type="checkbox" value="si" className="mt-1 size-4 shrink-0 accent-primary" />
+                  <span>
+                    Consiento que mis datos se comuniquen a <strong className="font-medium text-foreground">Horizon Inmobiliaria Barcelona, S.L.</strong> para que pueda contactarme y gestionar esta solicitud. Es opcional y puedo retirar este consentimiento.
+                  </span>
+                </label>
+              </fieldset>
 
               <SubmitButton />
 

@@ -2,8 +2,7 @@
 
 import { Resend } from "resend"
 
-// TEMPORAL (pruebas): enviando al correo de la cuenta de Resend para validar.
-// Volver a "inmo2026@proton.me" cuando el dominio esté verificado en Resend.
+// Buzón operativo que recibe las solicitudes del formulario.
 const DESTINATION = "ruul077@gmail.com"
 
 export type ValuationState = {
@@ -17,13 +16,21 @@ export async function sendValuation(
 ): Promise<ValuationState> {
   const nombre = String(formData.get("nombre") ?? "").trim()
   const telefono = String(formData.get("telefono") ?? "").trim()
-  const email = String(formData.get("email") ?? "").trim()
-  const direccion = String(formData.get("direccion") ?? "").trim()
-  const tipo = String(formData.get("tipo") ?? "").trim()
-  const metros = String(formData.get("metros") ?? "").trim()
+  const zona = String(formData.get("zona") ?? "").trim()
+  const mensaje = String(formData.get("mensaje") ?? "").trim()
+  const consentimiento = formData.get("consentimiento") === "si"
+  const cesion = formData.get("cesion") === "si"
 
-  if (!nombre || !telefono || !email || !direccion || !tipo) {
-    return { status: "error", message: "Faltan campos obligatorios." }
+  if (!consentimiento || !nombre || !telefono || !zona) {
+    return { status: "error", message: "Completa los campos obligatorios y acepta la política de privacidad." }
+  }
+
+  if (nombre.length > 120 || telefono.length > 40 || zona.length > 120 || mensaje.length > 1000) {
+    return { status: "error", message: "Uno de los campos supera la longitud permitida." }
+  }
+
+  if (!/^[+()0-9.\s-]{6,40}$/.test(telefono)) {
+    return { status: "error", message: "Introduce un número de teléfono válido." }
   }
 
   const apiKey = process.env.RESEND_API_KEY
@@ -45,11 +52,18 @@ export async function sendValuation(
   const rows: [string, string][] = [
     ["Nombre", nombre],
     ["Teléfono", telefono],
-    ["Correo", email],
-    ["Dirección", direccion],
-    ["Tipo de vivienda", tipo],
-    ["Superficie (m²)", metros || "No indicada"],
+    ["Zona aproximada", zona],
+    ["Mensaje", mensaje || "No indicado"],
+    ["Consentimiento de comunicación a inmobiliaria colaboradora", cesion ? "Sí" : "No"],
   ]
+  const escapeHtml = (value: string) =>
+    value.replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    })[character] ?? character)
 
   const html = `
     <div style="font-family: Arial, sans-serif; color: #0f172a;">
@@ -58,9 +72,9 @@ export async function sendValuation(
         ${rows
           .map(
             ([label, value]) => `
-          <tr>
-            <td style="padding:8px 12px; border:1px solid #e2e8f0; background:#f8fafc; font-weight:bold; width:180px;">${label}</td>
-            <td style="padding:8px 12px; border:1px solid #e2e8f0;">${value}</td>
+            <tr>
+                <td style="padding:8px 12px; border:1px solid #e2e8f0; background:#f8fafc; font-weight:bold; width:180px;">${escapeHtml(label)}</td>
+                <td style="padding:8px 12px; border:1px solid #e2e8f0;">${escapeHtml(value)}</td>
           </tr>`,
           )
           .join("")}
@@ -74,28 +88,13 @@ export async function sendValuation(
     const { error } = await resend.emails.send({
       from: fromAddress,
       to: [DESTINATION],
-      replyTo: email,
-      subject: `Nueva valoración: ${direccion}`,
+      subject: "Nueva solicitud de valoración de vivienda",
       html,
       text,
     })
 
     if (error) {
       console.log("[v0] Resend error:", error)
-      // Resend's shared sender can only deliver to the account owner. Detect
-      // that specific case so we can tell the user exactly what to fix.
-      const needsDomain =
-        error.name === "validation_error" &&
-        /verify a domain|your own email address/i.test(error.message ?? "")
-
-      if (needsDomain) {
-        return {
-          status: "error",
-          message:
-            "Para enviar los avisos a inmo2026@proton.me hay que verificar un dominio en resend.com/domains y configurar RESEND_FROM_EMAIL con un remitente de ese dominio.",
-        }
-      }
-
       return { status: "error", message: "No se pudo enviar la solicitud. Inténtalo de nuevo." }
     }
 
