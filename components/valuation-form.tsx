@@ -146,7 +146,7 @@ export function ValuationForm() {
                 <label htmlFor="cesion" className="flex min-h-11 cursor-pointer items-start gap-3 text-muted-foreground">
                   <input id="cesion" name="cesion" type="checkbox" value="si" className="mt-1 size-4 shrink-0 accent-primary" />
                   <span>
-                    Consiento que mis datos se comuniquen a <strong className="font-medium text-foreground">[COMPLETAR: nombre legal de la inmobiliaria colaboradora]</strong> para que pueda contactarme y gestionar esta solicitud. Es opcional y puedo retirar este consentimiento.
+                    Consiento que mis datos se comuniquen a <strong className="font-medium text-foreground">Horizon Inmobiliaria Barcelona, S.L.</strong> para que pueda contactarme y gestionar esta solicitud. Es opcional y puedo retirar este consentimiento.
                   </span>
                 </label>
               </fieldset>
