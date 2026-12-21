@@ -2,8 +2,7 @@
 
 import { Resend } from "resend"
 
-// TEMPORAL (pruebas): enviando al correo de la cuenta de Resend para validar.
-// Volver a "inmo2026@proton.me" cuando el dominio esté verificado en Resend.
+// Buzón operativo que recibe las solicitudes del formulario.
 const DESTINATION = "ruul077@gmail.com"
 
 export type ValuationState = {
@@ -73,9 +72,9 @@ export async function sendValuation(
         ${rows
           .map(
             ([label, value]) => `
-          <tr>
-            <td style="padding:8px 12px; border:1px solid #e2e8f0; background:#f8fafc; font-weight:bold; width:180px;">${escapeHtml(label)}</td>
-            <td style="padding:8px 12px; border:1px solid #e2e8f0;">${escapeHtml(value)}</td>
+            <tr>
+                <td style="padding:8px 12px; border:1px solid #e2e8f0; background:#f8fafc; font-weight:bold; width:180px;">${escapeHtml(label)}</td>
+                <td style="padding:8px 12px; border:1px solid #e2e8f0;">${escapeHtml(value)}</td>
           </tr>`,
           )
           .join("")}
@@ -96,20 +95,6 @@ export async function sendValuation(
 
     if (error) {
       console.log("[v0] Resend error:", error)
-      // Resend's shared sender can only deliver to the account owner. Detect
-      // that specific case so we can tell the user exactly what to fix.
-      const needsDomain =
-        error.name === "validation_error" &&
-        /verify a domain|your own email address/i.test(error.message ?? "")
-
-      if (needsDomain) {
-        return {
-          status: "error",
-          message:
-            "Para enviar los avisos a inmo2026@proton.me hay que verificar un dominio en resend.com/domains y configurar RESEND_FROM_EMAIL con un remitente de ese dominio.",
-        }
-      }
-
       return { status: "error", message: "No se pudo enviar la solicitud. Inténtalo de nuevo." }
     }
 
